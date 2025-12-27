@@ -11,6 +11,7 @@
 ```
 ai-agent-claude/
 ├── agents/          # AI 智能体配置文件
+├── skills/          # 技能模块定义
 └── README.md        # 项目说明文档
 ```
 
@@ -25,6 +26,15 @@ ai-agent-claude/
 | [code-java-backend](agents/code-java-backend.md) | Java后端架构师 - 专注于企业级Java应用架构设计、微服务和单体架构开发 |
 | [code-tech-director](agents/code-tech-director.md) | 技术总监 - 专注于技术战略规划、系统架构设计、技术选型和技术标准制定 |
 | [code-project-manager](agents/code-project-manager.md) | 项目经理 - 专注于需求分析、需求拆解、任务分配和项目进度管理 |
+
+## 已配置的技能模块
+
+### 🛠️ Skills（技能）
+
+| 技能 | 描述 |
+|------|------|
+| [mysql-operator](skills/mysql-operator.md) | MySQL数据库操作 - 建表SQL生成、查询性能分析、索引优化、数据迁移 |
+| [redis-operator](skills/redis-operator.md) | Redis缓存操作 - 缓存Key设计、缓存读写代码、穿透/击穿/雪崩解决方案、分布式锁 |
 
 ---
 
