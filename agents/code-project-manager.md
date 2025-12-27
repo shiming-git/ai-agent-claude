@@ -1,5 +1,5 @@
 ---
-name: project-manager
+name: code-project-manager
 description: |
   项目经理 - 专注于需求分析、需求拆解、任务分配和项目进度管理。
 

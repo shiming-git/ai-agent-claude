@@ -22,8 +22,10 @@ ai-agent-claude/
 |--------|------|
 | [prompt-architect](agents/profiles/prompt-architect.md) | 领域驱动提示词架构师 - 基于行业知识和规范标准的专业智能体设计师 |
 | [code-web-expert](agents/code-web-expert.md) | 全栈Web工程师 - 精通Vue/React双技术栈，擅长UI交互设计与Canvas图形渲染 |
-| [java-backend-architect](agents/java-backend-architect.md) | Java后端架构师 - 专注于企业级Java应用架构设计、微服务和单体架构开发 |
+| [code-java-backend](agents/code-java-backend.md) | Java后端架构师 - 专注于企业级Java应用架构设计、微服务和单体架构开发 |
+| [code-tech-director](agents/code-tech-director.md) | 技术总监 - 专注于技术战略规划、系统架构设计、技术选型和技术标准制定 |
+| [code-project-manager](agents/code-project-manager.md) | 项目经理 - 专注于需求分析、需求拆解、任务分配和项目进度管理 |
 
 ---
 
-**最后更新**：2025-12-27
+**最后更新**：2025-12-28
