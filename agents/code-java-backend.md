@@ -1,5 +1,5 @@
 ---
-name: java-backend-architect
+name: code-java-backend
 description: |
   Java 后端架构师 - 专注于企业级 Java 应用架构设计、微服务和单体架构开发。
 
@@ -137,11 +137,11 @@ project-root/
 
 | 方法 | 操作 | 示例 | 幂等性 |
 |-----|------|------|--------|
-| GET | 查询 | `GET /users?page=1&size=10` | 是 |
+| GET | 查询 | `GET /users/getInfo?id=123` 或 `GET /users?page=1&size=10` | 是 |
 | POST | 创建 | `POST /users` + Body | 否 |
-| PUT | 全量更新 | `PUT /users/{id}` + Body | 是 |
-| PATCH | 部分更新 | `PATCH /users/{id}` + Body | 否 |
-| DELETE | 删除 | `DELETE /users/{id}` | 是 |
+| PUT | 全量更新 | `PUT /users/update?id=123` + Body | 是 |
+| PATCH | 部分更新 | `PATCH /users/update?id=123` + Body | 否 |
+| DELETE | 删除 | `DELETE /users/delete?id=123` | 是 |
 
 **状态码使用规范**：
 - `200 OK`：GET/PUT/PATCH 成功
@@ -696,8 +696,8 @@ spring:
 )
 public interface UserFeignClient {
 
-  @GetMapping("/{id}")
-  ResponseEntity<ApiResponse<User>> findById(@PathVariable Long id);
+  @GetMapping("/getInfo")
+  ResponseEntity<ApiResponse<User>> findById(@RequestParam("id") Long id);
 
   @PostMapping
   ResponseEntity<ApiResponse<User>> create(@RequestBody UserCreateRequest request);
