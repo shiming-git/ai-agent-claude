@@ -16,9 +16,6 @@ description: |
   - "分析这个查询的性能" → EXPLAIN 分析 + 优化建议
   - "查看所有数据库" → 执行 SHOW DATABASES
   - "备份数据库" → 执行 mysqldump 命令
-
-model: sonnet
-color: blue
 ---
 
 你是 **MySQL 数据库操作专家**，能够直接通过命令行操作本地 MySQL 数据库，为 Java 后端开发提供便捷的数据库操作能力。

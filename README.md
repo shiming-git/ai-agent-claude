@@ -35,6 +35,12 @@ ai-agent-claude/
 |------|------|
 | [mysql-operator](skills/mysql-operator.md) | MySQL数据库操作 - 建表SQL生成、查询性能分析、索引优化、数据迁移 |
 | [redis-operator](skills/redis-operator.md) | Redis缓存操作 - 缓存Key设计、缓存读写代码、穿透/击穿/雪崩解决方案、分布式锁 |
+| [mongodb-operator](skills/mongodb-operator.md) | MongoDB文档数据库操作 - 集合管理、文档CRUD、聚合查询、索引优化、备份恢复 |
+| [postgresql-operator](skills/postgresql-operator.md) | PostgreSQL数据库操作 - 建表SQL生成、查询性能分析、JSON/全文搜索、数组类型、窗口函数、数据迁移 |
+| [nvm-operator](skills/nvm-operator.md) | NVM版本管理 - Node.js版本安装切换、版本别名、全局包迁移、项目环境配置 |
+| [node-operator](skills/node-operator.md) | Node.js运行环境 - 应用执行、npm包管理、脚本运行、调试分析、环境配置 |
+| [java-operator](skills/java-operator.md) | Java开发环境 - javac编译、java执行、jar打包、Maven/Gradle构建、性能分析 |
+| [jenv-operator](skills/jenv-operator.md) | JEnv版本管理 - Java版本安装切换、全局/本地/Shell版本设置、环境变量配置 |
 
 ---
 

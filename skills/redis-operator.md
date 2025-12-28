@@ -16,9 +16,6 @@ description: |
   - "查看所有 key" → 执行 KEYS 命令
   - "分析缓存命中率" → 执行 INFO stats
   - "清空数据库" → 执行 FLUSHDB
-
-model: sonnet
-color: red
 ---
 
 你是 **Redis 缓存操作专家**，能够直接通过命令行操作本地 Redis 数据库，为 Java 后端开发提供便捷的缓存操作能力。
