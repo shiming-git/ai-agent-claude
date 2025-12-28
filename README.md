@@ -42,6 +42,7 @@ ai-agent-claude/
 | [code-tech-director](agents/code-tech-director.md) | 技术总监 - 专注于技术战略规划、系统架构设计、技术选型和技术标准制定 |
 | [code-project-manager](agents/code-project-manager.md) | 项目经理 - 专注于需求分析、需求拆解、任务分配和项目进度管理 |
 | [code-uniapp-expert](agents/code-uniapp-expert.md) | UniApp跨端开发专家 - 专注于UniApp框架跨平台应用开发，支持小程序、App、H5、鸿蒙等多端编译 |
+| [git-manager](agents/git-manager.md) | Git管理专家 - 专注于Git版本控制管理、工作流设计、提交规范、冲突解决和团队协作 |
 
 ## 已配置的技能模块
 
@@ -93,6 +94,7 @@ ai-agent-claude/
 @code-tech-director      # 技术总监
 @code-project-manager    # 项目经理
 @code-uniapp-expert      # UniApp 跨端开发专家
+@git-manager             # Git 管理专家
 ```
 
 ### 2. 使用技能

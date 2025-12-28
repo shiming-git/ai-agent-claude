@@ -1,0 +1,11 @@
+# VS Code
+.vscode/
+*.code-snippets
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.log
