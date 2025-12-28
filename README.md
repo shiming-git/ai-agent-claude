@@ -10,10 +10,25 @@
 
 ```
 ai-agent-claude/
-├── agents/          # AI 智能体配置文件
-├── skills/          # 技能模块定义
-└── README.md        # 项目说明文档
+├── .claude/               # Claude Code 项目配置
+│   ├── settings.json      # 项目设置（共享到 Git）
+│   ├── agents/            # 项目级智能体
+│   └── skills/            # 项目级技能
+├── agents/                # AI 智能体配置文件（自定义组织）
+├── skills/                # 技能模块定义（自定义组织）
+└── README.md              # 项目说明文档
 ```
+
+## 全局配置
+
+全局配置文件位于 `~/.claude/CLAUDE.md`，适用于所有项目：
+
+**当前全局规则：**
+- ✅ 必须使用中文回答所有问题和执行所有任务
+- ✅ 代码注释必须使用中文
+- ✅ 文档说明必须使用中文
+
+**全局配置路径：** `C:/Users/Administrator/.claude/CLAUDE.md`
 
 ## 已配置的智能体
 
@@ -43,6 +58,112 @@ ai-agent-claude/
 | [java-operator](skills/java-operator.md) | Java开发环境 - javac编译、java执行、jar打包、Maven/Gradle构建、性能分析 |
 | [jenv-operator](skills/jenv-operator.md) | JEnv版本管理 - Java版本安装切换、全局/本地/Shell版本设置、环境变量配置 |
 
+## 配置文件说明
+
+### 项目配置 (.claude/)
+
+| 文件 | 说明 | Git 跟踪 |
+|------|------|----------|
+| [settings.json](.claude/settings.json) | 项目设置和规则 | ✅ 是 |
+| settings.local.json | 本地项目设置（覆盖） | ❌ 否 |
+| agents/ | 项目级智能体 | ✅ 是 |
+| skills/ | 项目级技能 | ✅ 是 |
+| mcp.json | MCP 服务器配置 | ✅ 是 |
+| hooks/ | 钩子脚本 | ✅ 是 |
+
+### 全局配置 (~/.claude/)
+
+| 文件 | 说明 | 作用范围 |
+|------|------|----------|
+| CLAUDE.md | 全局记忆和规则 | 所有项目 |
+| settings.json | 全局设置 | 所有项目 |
+| .claude.json | 全局 MCP 配置 | 所有项目 |
+| agents/ | 全局智能体 | 所有项目 |
+| skills/ | 全局技能 | 所有项目 |
+
+## 使用指南
+
+### 1. 使用智能体
+
+```bash
+# 在 Claude Code 中调用智能体
+@prompt-architect        # 提示词架构师
+@code-web-expert         # Web 开发专家
+@code-java-backend       # Java 后端架构师
+@code-tech-director      # 技术总监
+@code-project-manager    # 项目经理
+@code-uniapp-expert      # UniApp 跨端开发专家
+```
+
+### 2. 使用技能
+
+```bash
+# 在 Claude Code 中调用技能
+/mysql-operator          # MySQL 操作
+/redis-operator          # Redis 操作
+/mongodb-operator        # MongoDB 操作
+/postgresql-operator     # PostgreSQL 操作
+/nvm-operator            # NVM 版本管理
+/node-operator           # Node.js 运行环境
+/java-operator           # Java 开发环境
+/jenv-operator           # JEnv 版本管理
+```
+
+### 3. 添加新的智能体
+
+1. 在 `agents/` 目录创建新的 `.md` 文件
+2. 添加 YAML frontmatter 配置
+3. 编写智能体的系统提示词
+4. 更新本 README.md
+
+**示例配置：**
+```yaml
+---
+name: your-agent-name
+description: |
+  智能体描述，说明使用场景和核心能力
+
+model: sonnet
+color: blue
 ---
 
-**最后更新**：2025-12-28
+你是 [角色定位]，专注于 [专业领域] 的 [核心任务]。
+```
+
+### 4. 添加新的技能
+
+1. 在 `skills/` 目录创建新的 `.md` 文件
+2. 添加 YAML frontmatter 配置
+3. 编写技能的具体操作指令
+4. 更新本 README.md
+
+**示例配置：**
+```yaml
+---
+name: your-skill-name
+description: |
+  技能描述，说明使用场景和核心功能
+
+model: sonnet
+color: green
+---
+
+你是 [技能名称]，能够 [核心能力]。
+```
+
+## 目录结构最佳实践
+
+### Agents vs Skills
+
+| 类型 | 用途 | 示例 |
+|------|------|------|
+| **Agents** | 具有专业角色的 AI 助手 | Java架构师、Web开发专家、技术总监 |
+| **Skills** | 可重用的操作技能 | MySQL操作、Redis操作、NVM管理 |
+
+**选择原则：**
+- 需要**角色定位**和**专业知识** → 使用 Agents
+- 需要**具体操作**和**工具调用** → 使用 Skills
+
+---
+
+**最后更新**：2025-12-29
