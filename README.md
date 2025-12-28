@@ -66,7 +66,6 @@ ai-agent-claude/
 | 文件 | 说明 | Git 跟踪 |
 |------|------|----------|
 | [settings.json](.claude/settings.json) | 项目设置和规则 | ✅ 是 |
-| settings.local.json | 本地项目设置（覆盖） | ❌ 否 |
 | agents/ | 项目级智能体 | ✅ 是 |
 | skills/ | 项目级技能 | ✅ 是 |
 | mcp.json | MCP 服务器配置 | ✅ 是 |
