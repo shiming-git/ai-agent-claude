@@ -58,6 +58,7 @@ ai-agent-claude/
 | [node-operator](skills/node-operator.md) | Node.js运行环境 - 应用执行、npm包管理、脚本运行、调试分析、环境配置 |
 | [java-operator](skills/java-operator.md) | Java开发环境 - javac编译、java执行、jar打包、Maven/Gradle构建、性能分析 |
 | [jenv-operator](skills/jenv-operator.md) | JEnv版本管理 - Java版本安装切换、全局/本地/Shell版本设置、环境变量配置 |
+| [file-operator](skills/file-operator/) | 文件系统操作 - 创建/移动/重命名/删除/复制文件和文件夹、批量操作、文件查找 |
 
 ## 配置文件说明
 
@@ -108,6 +109,7 @@ ai-agent-claude/
 /node-operator           # Node.js 运行环境
 /java-operator           # Java 开发环境
 /jenv-operator           # JEnv 版本管理
+/file-operator           # 文件系统操作
 ```
 
 ### 3. 添加新的智能体
