@@ -1,0 +1,13 @@
+# file-operator 可选依赖
+#
+# 这个脚本使用 Python 标准库，无需安装任何第三方依赖即可运行。
+# 以下是可选的增强依赖：
+
+# Windows 终端颜色增强（可选）
+# 如果在 Windows CMD 中颜色显示不正常，可以安装此包
+colorama>=0.4.0
+
+# 安装方法:
+#   pip install -r requirements.txt
+# 或单独安装:
+#   pip install colorama

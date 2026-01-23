@@ -17,6 +17,10 @@
     size <path>           显示文件或目录大小
     tree <path>           显示目录树结构
 
+依赖:
+    - Python 3.6+ （全部使用标准库，无需安装第三方包）
+    - 可选: colorama （Windows 终端颜色增强）
+
 作者: Claude Code
 版本: 1.0.0
 """
@@ -32,6 +36,21 @@ from datetime import datetime
 from typing import List, Optional, Tuple
 import json
 
+# ==================== 版本检查 ====================
+
+if sys.version_info < (3, 6):
+    print(f"错误: 需要 Python 3.6 或更高版本，当前版本: {sys.version}")
+    sys.exit(1)
+
+# ==================== 可选依赖：colorama ====================
+
+# Windows 终端颜色增强（可选）
+try:
+    import colorama
+    colorama.init(autoreset=True)
+    HAS_COLORAMA = True
+except ImportError:
+    HAS_COLORAMA = False
 
 # ==================== 颜色输出 ====================
 
