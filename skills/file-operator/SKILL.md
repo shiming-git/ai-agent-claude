@@ -27,7 +27,7 @@ description: |
 
 ```
 skills/file-operator/
-├── file-operator.md       # 技能说明文档（本文件）
+├── SKILL.md               # 技能说明文档（本文件）
 └── scripts/
     ├── file_ops.py        # Python 跨平台脚本
     └── requirements.txt   # 可选依赖清单

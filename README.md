@@ -69,7 +69,7 @@ ai-agent-claude/
 | [postgresql-operator](skills/postgresql-operator.md) | PostgreSQL数据库操作 - 建表SQL生成、查询性能分析、JSON/全文搜索、数组类型、窗口函数、数据迁移 |
 | [nvm-operator](skills/nvm-operator.md) | NVM版本管理 - Node.js版本安装切换、版本别名、全局包迁移、项目环境配置 |
 | [node-operator](skills/node-operator.md) | Node.js运行环境 - 应用执行、npm包管理、脚本运行、调试分析、环境配置 |
-| [java-operator](skills/java-operator.md) | Java开发环境 - javac编译、java执行、jar打包、Maven/Gradle构建、性能分析 |
+| [java-operator](skills/java-operator/) | Java开发环境 - javac编译、java执行、jar打包、Maven/Gradle构建、性能分析 |
 | [jenv-operator](skills/jenv-operator.md) | JEnv版本管理 - Java版本安装切换、全局/本地/Shell版本设置、环境变量配置 |
 | [file-operator](skills/file-operator/) | 文件系统操作 - 创建/移动/重命名/删除/复制文件和文件夹、批量操作、文件查找 |
 
@@ -183,12 +183,18 @@ color: blue
 
 ### 5. 添加新的技能
 
-1. 在 `skills/` 目录创建新的 `.md` 文件
-2. 添加 YAML frontmatter 配置
-3. 编写技能的具体操作指令
-4. 更新本 README.md
+1. 在 `skills/` 目录创建新的技能文件夹，如 `skills/your-skill-name/`
+2. 在该文件夹中创建 `SKILL.md`
+3. 添加 YAML frontmatter 配置
+4. 编写技能的具体操作指令
+5. 如有需要，增加 `scripts/`、参考文档等配套文件
+6. 更新本 README.md
 
 **示例配置：**
+```yaml
+skills/your-skill-name/SKILL.md
+```
+
 ```yaml
 ---
 name: your-skill-name
