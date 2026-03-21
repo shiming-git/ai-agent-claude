@@ -41,6 +41,7 @@ ai-agent-claude/
 | [media-team](agents/media-team.md) | **矩阵运营内容团队** - 内容总编 + 热点 + 选题 + 研究 + 写作 + 质检 + 平台优化 + 增长分析，面向第三方媒体平台文章生产与分发 |
 | [video-team](agents/video-team.md) | **媒体视频团队** - 复用内容中台，并新增脚本、分镜、剪辑包装、视频质检、平台适配、发布执行和视频复盘，面向抖音、视频号、快手、B站等视频平台 |
 | [prompt-architect](agents/prompt-architect.md) | 领域驱动提示词架构师 - 基于行业知识和规范标准的专业智能体设计师 |
+| [agent-soul](agents/agent-soul.md) | Agent人格定义师 - 根据职位、级别、部门和职业定位设计贴合真实岗位的人格定义卡 |
 | [media-chief-editor](agents/media-chief-editor.md) | 内容总编 - 负责内容目标拆解、团队任务编排和最终交付收敛 |
 | [media-trend-scout](agents/media-trend-scout.md) | 热点侦察员 - 负责识别热点趋势、流量窗口和内容机会 |
 | [media-topic-strategist](agents/media-topic-strategist.md) | 选题策划师 - 负责选题池、标题方向和内容角度规划 |
@@ -116,6 +117,7 @@ ai-agent-claude/
 @media-team              # 矩阵运营内容团队（第三方媒体平台文章生产与分发）
 @video-team              # 媒体视频团队（抖音、视频号、快手、B站等视频平台）
 @prompt-architect        # 提示词架构师
+@agent-soul              # Agent 人格定义师
 @media-chief-editor      # 内容总编
 @media-trend-scout       # 热点侦察员
 @media-topic-strategist  # 选题策划师
