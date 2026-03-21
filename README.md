@@ -59,6 +59,7 @@ ai-agent-claude/
 | [video-publisher](agents/video-publisher.md) | 视频发布执行官 - 负责整理平台发布素材包、发布时间建议和发布记录字段 |
 | [video-community-operator](agents/video-community-operator.md) | 评论区运营官 - 负责首评、评论区互动策略、用户反馈回流和二次选题信号提炼 |
 | [code-team](agents/code-team.md) | 编程团队流程编排器 - 负责组织项目经理、技术、开发、测试和 Git 协作角色按流程协同工作 |
+| [code-solution-consultant](agents/code-solution-consultant.md) | 售前售后解决方案顾问 - 负责对接客户、澄清需求、完善边界、管理预期并回流售后反馈 |
 | [code-web-expert](agents/code-web-expert.md) | Web工程师 - 在 `code-team` 编排和项目经理任务拆解基础上负责 Web 页面、交互实现和联调交付 |
 | [code-java-backend](agents/code-java-backend.md) | Java后端工程师 - 在 `code-team` 编排和项目经理任务拆解基础上负责接口、业务规则和数据模型实现 |
 | [code-tech-director](agents/code-tech-director.md) | 技术总监 - 作为 `code-team` 与项目经理的技术支撑角色，负责架构方案、接口约定和技术边界统一 |
@@ -132,6 +133,7 @@ ai-agent-claude/
 @video-publisher         # 视频发布执行官
 @video-community-operator # 评论区运营官
 @code-team               # 编程团队流程编排器
+@code-solution-consultant # 售前售后解决方案顾问
 @code-web-expert         # Web 工程师
 @code-java-backend       # Java 后端工程师
 @code-tech-director      # 技术总监
@@ -157,13 +159,14 @@ ai-agent-claude/
 
 ### 2.1 编程多 Agent 协作入口（流程编排 + 项目负责人）
 
-需要**项目经理 + 前端 + 后端 + 测试 + 技术方案**协作时，直接使用 `@code-team`：
+需要**客户对接 + 项目经理 + 前端 + 后端 + 测试 + 技术方案**协作时，直接使用 `@code-team`：
 
 - **你只需**：说出需求（如「用编程团队做一个 XXX 功能」或「让编程团队按流程推进这个需求」）。
-- **code-team 会**：先调用 `code-project-manager` 做需求拆解与角色分工，再按复杂度决定是否引入 `code-tech-director`，然后把工作分给前端（`code-web-expert` / `code-uniapp-expert`）、后端（`code-java-backend`）、测试（`code-qa-engineer`），必要时再调用 `git-manager` 做协作收口，最后统一汇总团队交付结果。
+- **code-team 会**：如果输入更像客户原话或客户反馈，会先调用 `code-solution-consultant` 做需求澄清和边界整理；然后再调用 `code-project-manager` 做需求拆解与角色分工，再按复杂度决定是否引入 `code-tech-director`，然后把工作分给前端（`code-web-expert` / `code-uniapp-expert`）、后端（`code-java-backend`）、测试（`code-qa-engineer`），必要时再调用 `git-manager` 做协作收口，最后统一汇总团队交付结果。
 - **code-project-manager 的定位**：负责项目内容本身，包括需求分析、任务拆解、依赖关系、优先级和验收标准；它不再承担整个流程编排器职责。
+- **code-solution-consultant 的定位**：负责客户侧沟通，包括需求访谈、售前澄清、边界确认、预期管理和售后反馈回流；它先把客户语言整理成团队能接手的输入。
 
-流程：流程入口 `code-team` → 项目经理拆解任务 → 技术方案补充（按需）→ 前端/后端执行 → 测试验证 → Git 收口（按需）→ 汇总交付。
+流程：流程入口 `code-team` → 客户需求澄清（按需）→ 项目经理拆解任务 → 技术方案补充（按需）→ 前端/后端执行 → 测试验证 → Git 收口（按需）→ 汇总交付。
 
 **推荐启动方式：**
 - 默认直接启动 `@code-team`
@@ -172,23 +175,25 @@ ai-agent-claude/
 
 **自动协作顺序建议：**
 1. `@code-team`
-2. `@code-project-manager`
-3. `@code-tech-director`（复杂需求按需）
-4. `@code-web-expert` / `@code-uniapp-expert` 与 `@code-java-backend`
-5. `@code-qa-engineer`
-6. `@git-manager`（需要提交、分支、PR、冲突处理时）
+2. `@code-solution-consultant`（客户需求 / 客户反馈场景按需）
+3. `@code-project-manager`
+4. `@code-tech-director`（复杂需求按需）
+5. `@code-web-expert` / `@code-uniapp-expert` 与 `@code-java-backend`
+6. `@code-qa-engineer`
+7. `@git-manager`（需要提交、分支、PR、冲突处理时）
 
 **可直接复制的用法：**
 
 ```text
 @code-team
 帮我完成一个 XXX 需求，请按编程团队流程自动协作：
-1. 先让项目经理做需求分析、任务拆解和角色分工
-2. 如果需求复杂，先补技术方案和接口边界
-3. 再安排前后端执行
-4. 然后做测试验证
-5. 如有需要再做 Git 协作收口
-6. 最后统一汇总结果给我
+1. 如果我的输入更像客户原话或客户反馈，先帮我做需求澄清和边界整理
+2. 再让项目经理做需求分析、任务拆解和角色分工
+3. 如果需求复杂，先补技术方案和接口边界
+4. 再安排前后端执行
+5. 然后做测试验证
+6. 如有需要再做 Git 协作收口
+7. 最后统一汇总结果给我
 ```
 
 **适合场景：**
@@ -196,6 +201,7 @@ ai-agent-claude/
 - 跨前后端协作
 - 中大型需求拆解与推进
 - 需要从需求到测试完整闭环的场景
+- 需要先对接客户、澄清需求或处理售后反馈再进入研发流程的场景
 
 ### 2.2 矩阵运营内容团队（尽量无人工审核）
 
