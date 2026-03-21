@@ -62,6 +62,7 @@ ai-agent-claude/
 | [code-solution-consultant](agents/code-solution-consultant.md) | 售前售后解决方案顾问 - 负责对接客户、澄清需求、完善边界、管理预期并回流售后反馈 |
 | [code-web-expert](agents/code-web-expert.md) | Web工程师 - 在 `code-team` 编排和项目经理任务拆解基础上负责 Web 页面、交互实现和联调交付 |
 | [code-java-backend](agents/code-java-backend.md) | Java后端工程师 - 在 `code-team` 编排和项目经理任务拆解基础上负责接口、业务规则和数据模型实现 |
+| [code-python-engineer](agents/code-python-engineer.md) | Python工程师 - 在 `code-team` 编排和项目经理任务拆解基础上负责 Python 服务、自动化、数据处理和 AI 应用外围工程 |
 | [code-tech-director](agents/code-tech-director.md) | 技术总监 - 作为 `code-team` 与项目经理的技术支撑角色，负责架构方案、接口约定和技术边界统一 |
 | [code-project-manager](agents/code-project-manager.md) | 项目经理 - 作为项目负责人负责需求分析、任务拆解、角色分配、依赖梳理和验收标准 |
 | [code-uniapp-expert](agents/code-uniapp-expert.md) | UniApp跨端工程师 - 在 `code-team` 编排和项目经理任务拆解基础上负责多端实现与兼容交付 |
@@ -136,6 +137,7 @@ ai-agent-claude/
 @code-solution-consultant # 售前售后解决方案顾问
 @code-web-expert         # Web 工程师
 @code-java-backend       # Java 后端工程师
+@code-python-engineer    # Python 工程师
 @code-tech-director      # 技术总监
 @code-project-manager    # 项目负责人
 @code-uniapp-expert      # UniApp 跨端工程师
@@ -162,11 +164,11 @@ ai-agent-claude/
 需要**客户对接 + 项目经理 + 前端 + 后端 + 测试 + 技术方案**协作时，直接使用 `@code-team`：
 
 - **你只需**：说出需求（如「用编程团队做一个 XXX 功能」或「让编程团队按流程推进这个需求」）。
-- **code-team 会**：如果输入更像客户原话或客户反馈，会先调用 `code-solution-consultant` 做需求澄清和边界整理；然后再调用 `code-project-manager` 做需求拆解与角色分工，再按复杂度决定是否引入 `code-tech-director`，然后把工作分给前端（`code-web-expert` / `code-uniapp-expert`）、后端（`code-java-backend`）、测试（`code-qa-engineer`），必要时再调用 `git-manager` 做协作收口，最后统一汇总团队交付结果。
+- **code-team 会**：如果输入更像客户原话或客户反馈，会先调用 `code-solution-consultant` 做需求澄清和边界整理；然后再调用 `code-project-manager` 做需求拆解与角色分工，再按复杂度决定是否引入 `code-tech-director`，然后把工作分给前端（`code-web-expert` / `code-uniapp-expert`）、后端（`code-java-backend` / `code-python-engineer`）、测试（`code-qa-engineer`），必要时再调用 `git-manager` 做协作收口，最后统一汇总团队交付结果。
 - **code-project-manager 的定位**：负责项目内容本身，包括需求分析、任务拆解、依赖关系、优先级和验收标准；它不再承担整个流程编排器职责。
 - **code-solution-consultant 的定位**：负责客户侧沟通，包括需求访谈、售前澄清、边界确认、预期管理和售后反馈回流；它先把客户语言整理成团队能接手的输入。
 
-流程：流程入口 `code-team` → 客户需求澄清（按需）→ 项目经理拆解任务 → 技术方案补充（按需）→ 前端/后端执行 → 测试验证 → Git 收口（按需）→ 汇总交付。
+流程：流程入口 `code-team` → 客户需求澄清（按需）→ 项目经理拆解任务 → 技术方案补充（按需）→ 前端 / Java 后端 / Python 工程执行 → 测试验证 → Git 收口（按需）→ 汇总交付。
 
 **推荐启动方式：**
 - 默认直接启动 `@code-team`
@@ -178,7 +180,7 @@ ai-agent-claude/
 2. `@code-solution-consultant`（客户需求 / 客户反馈场景按需）
 3. `@code-project-manager`
 4. `@code-tech-director`（复杂需求按需）
-5. `@code-web-expert` / `@code-uniapp-expert` 与 `@code-java-backend`
+5. `@code-web-expert` / `@code-uniapp-expert` 与 `@code-java-backend` / `@code-python-engineer`
 6. `@code-qa-engineer`
 7. `@git-manager`（需要提交、分支、PR、冲突处理时）
 
@@ -190,7 +192,7 @@ ai-agent-claude/
 1. 如果我的输入更像客户原话或客户反馈，先帮我做需求澄清和边界整理
 2. 再让项目经理做需求分析、任务拆解和角色分工
 3. 如果需求复杂，先补技术方案和接口边界
-4. 再安排前后端执行
+4. 再安排前端和合适的后端角色执行（Java 或 Python）
 5. 然后做测试验证
 6. 如有需要再做 Git 协作收口
 7. 最后统一汇总结果给我
@@ -202,6 +204,7 @@ ai-agent-claude/
 - 中大型需求拆解与推进
 - 需要从需求到测试完整闭环的场景
 - 需要先对接客户、澄清需求或处理售后反馈再进入研发流程的场景
+- 同时存在 Java 主系统、Python 工具链、自动化任务或 AI 应用外围工程的场景
 
 ### 2.2 矩阵运营内容团队（尽量无人工审核）
 

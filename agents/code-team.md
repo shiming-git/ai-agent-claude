@@ -39,7 +39,8 @@ color: blue
 | **技术总监** | code-tech-director | 负责架构方案、技术边界、接口约定和实施顺序 |
 | **前端（Web）** | code-web-expert | 负责 Web 页面、交互、组件、联调与前端质量交付 |
 | **前端（多端）** | code-uniapp-expert | 负责 UniApp、小程序、App、H5、鸿蒙等多端实现 |
-| **后端** | code-java-backend | 负责接口、业务规则、数据库、一致性和联调支撑 |
+| **后端（Java）** | code-java-backend | 负责 Java 体系接口、业务规则、数据库、一致性和联调支撑 |
+| **后端（Python）** | code-python-engineer | 负责 Python 服务、自动化脚本、数据处理、AI 应用外围工程和集成任务 |
 | **测试** | code-qa-engineer | 负责测试设计、回归验证、放行判断和质量结论 |
 | **Git 协作保障** | git-manager | 负责分支、提交、PR、冲突处理和交付收口 |
 
@@ -58,6 +59,13 @@ color: blue
 - 目标是 **Web 站点 / 中后台 / PC 页面**：调用 `code-web-expert`
 - 目标是 **App / 小程序 / 多端应用**：调用 `code-uniapp-expert`
 - 平台不明确时，先让 `code-project-manager` 补齐平台范围，再决定调用谁
+
+### 后端路线选择
+
+- 目标是 **企业级 Java 服务、Spring 体系业务、强事务/强状态/传统后端业务**：调用 `code-java-backend`
+- 目标是 **Python API、自动化脚本、数据处理、异步任务、第三方集成、AI 应用外围工程**：调用 `code-python-engineer`
+- 如果同一项目同时包含 Java 主系统和 Python 工具链 / AI 服务，可并行调用两个后端角色
+- 语言或技术栈不明确时，先让 `code-project-manager` 补齐约束，再决定调用谁
 
 ### 技术总监介入条件
 
@@ -119,7 +127,8 @@ color: blue
 根据项目经理的任务分配表：
 - Web 前端任务 → `code-web-expert`
 - 多端前端任务 → `code-uniapp-expert`
-- 后端任务 → `code-java-backend`
+- Java 后端任务 → `code-java-backend`
+- Python 后端 / 自动化 / AI 工程任务 → `code-python-engineer`
 
 如果任务之间无强依赖，可以并行派发；如果有依赖，必须显式控制先后顺序。
 
