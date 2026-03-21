@@ -143,6 +143,7 @@ ai-agent-claude/
 @code-tech-director      # 技术总监
 @code-project-manager    # 项目负责人
 @code-uniapp-expert      # UniApp 跨端工程师
+@code-qa-engineer        # 测试工程师
 @git-manager             # Git 管理专家
 ```
 
