@@ -38,7 +38,7 @@ ai-agent-claude/
 
 | 智能体 | 描述 |
 |--------|------|
-| [media-matrix-team](agents/media-matrix-team.md) | **矩阵运营内容团队** - 内容总编 + 热点 + 选题 + 研究 + 写作 + 质检 + 平台优化 + 增长分析，面向第三方媒体平台文章生产与分发 |
+| [media-team](agents/media-team.md) | **矩阵运营内容团队** - 内容总编 + 热点 + 选题 + 研究 + 写作 + 质检 + 平台优化 + 增长分析，面向第三方媒体平台文章生产与分发 |
 | [video-team](agents/video-team.md) | **媒体视频团队** - 复用内容中台，并新增脚本、分镜、剪辑包装、视频质检、平台适配、发布执行和视频复盘，面向抖音、视频号、快手、B站等视频平台 |
 | [prompt-architect](agents/prompt-architect.md) | 领域驱动提示词架构师 - 基于行业知识和规范标准的专业智能体设计师 |
 | [media-chief-editor](agents/media-chief-editor.md) | 内容总编 - 负责内容目标拆解、团队任务编排和最终交付收敛 |
@@ -58,13 +58,14 @@ ai-agent-claude/
 | [video-growth-analyst](agents/video-growth-analyst.md) | 视频增长分析师 - 负责围绕播放、留存、完播、互动和转化做视频复盘与优化 |
 | [video-publisher](agents/video-publisher.md) | 视频发布执行官 - 负责整理平台发布素材包、发布时间建议和发布记录字段 |
 | [video-community-operator](agents/video-community-operator.md) | 评论区运营官 - 负责首评、评论区互动策略、用户反馈回流和二次选题信号提炼 |
-| [code-web-expert](agents/code-web-expert.md) | 全栈Web工程师 - 精通Vue/React双技术栈，擅长UI交互设计与Canvas图形渲染 |
-| [code-java-backend](agents/code-java-backend.md) | Java后端架构师 - 专注于企业级Java应用架构设计、微服务和单体架构开发 |
-| [code-tech-director](agents/code-tech-director.md) | 技术总监 - 专注于技术战略规划、系统架构设计、技术选型和技术标准制定 |
-| [code-project-manager](agents/code-project-manager.md) | 项目经理 - 作为编程团队统一入口，负责需求分析、任务拆解、角色分配、协作推进和结果汇总 |
-| [code-uniapp-expert](agents/code-uniapp-expert.md) | UniApp跨端开发专家 - 专注于UniApp框架跨平台应用开发，支持小程序、App、H5、鸿蒙等多端编译 |
-| [git-manager](agents/git-manager.md) | Git管理专家 - 专注于Git版本控制管理、工作流设计、提交规范、冲突解决和团队协作 |
-| [code-qa-engineer](agents/code-qa-engineer.md) | 测试工程师 - 专注于测试设计、用例编写、缺陷管理和质量把关 |
+| [code-team](agents/code-team.md) | 编程团队流程编排器 - 负责组织项目经理、技术、开发、测试和 Git 协作角色按流程协同工作 |
+| [code-web-expert](agents/code-web-expert.md) | Web工程师 - 在 `code-team` 编排和项目经理任务拆解基础上负责 Web 页面、交互实现和联调交付 |
+| [code-java-backend](agents/code-java-backend.md) | Java后端工程师 - 在 `code-team` 编排和项目经理任务拆解基础上负责接口、业务规则和数据模型实现 |
+| [code-tech-director](agents/code-tech-director.md) | 技术总监 - 作为 `code-team` 与项目经理的技术支撑角色，负责架构方案、接口约定和技术边界统一 |
+| [code-project-manager](agents/code-project-manager.md) | 项目经理 - 作为项目负责人负责需求分析、任务拆解、角色分配、依赖梳理和验收标准 |
+| [code-uniapp-expert](agents/code-uniapp-expert.md) | UniApp跨端工程师 - 在 `code-team` 编排和项目经理任务拆解基础上负责多端实现与兼容交付 |
+| [git-manager](agents/git-manager.md) | Git管理专家 - 作为 `code-team` 与项目经理的协作保障角色负责分支策略、提交规范、冲突处理和交付收口 |
+| [code-qa-engineer](agents/code-qa-engineer.md) | 测试工程师 - 在 `code-team` 编排和项目经理任务背景基础上负责测试验证、放行判断和质量反馈 |
 
 ## 已配置的技能模块
 
@@ -110,7 +111,7 @@ ai-agent-claude/
 
 ```bash
 # 在 Claude Code 中调用智能体
-@media-matrix-team       # 矩阵运营内容团队（第三方媒体平台文章生产与分发）
+@media-team              # 矩阵运营内容团队（第三方媒体平台文章生产与分发）
 @video-team              # 媒体视频团队（抖音、视频号、快手、B站等视频平台）
 @prompt-architect        # 提示词架构师
 @media-chief-editor      # 内容总编
@@ -130,11 +131,12 @@ ai-agent-claude/
 @video-growth-analyst    # 视频增长分析师
 @video-publisher         # 视频发布执行官
 @video-community-operator # 评论区运营官
-@code-web-expert         # Web 开发专家
-@code-java-backend       # Java 后端架构师
+@code-team               # 编程团队流程编排器
+@code-web-expert         # Web 工程师
+@code-java-backend       # Java 后端工程师
 @code-tech-director      # 技术总监
-@code-project-manager    # 项目经理
-@code-uniapp-expert      # UniApp 跨端开发专家
+@code-project-manager    # 项目负责人
+@code-uniapp-expert      # UniApp 跨端工程师
 @git-manager             # Git 管理专家
 ```
 
@@ -153,24 +155,95 @@ ai-agent-claude/
 /file-operator           # 文件系统操作
 ```
 
-### 2.1 编程多 Agent 协作入口（项目经理统筹）
+### 2.1 编程多 Agent 协作入口（流程编排 + 项目负责人）
 
-需要**项目经理 + 前端 + 后端 + 测试 + 技术方案**协作时，直接使用 `@code-project-manager`：
+需要**项目经理 + 前端 + 后端 + 测试 + 技术方案**协作时，直接使用 `@code-team`：
 
-- **你只需**：说出需求（如「用编程团队做一个 XXX 功能」或「让项目经理统筹前端后端测试推进这个需求」）。
-- **code-project-manager 会**：先整理需求并输出**任务分配表**，再按任务类型把工作分给前端（`code-web-expert` / `code-uniapp-expert`）、后端（`code-java-backend`）、测试（`code-qa-engineer`），复杂场景会先引入 `code-tech-director` 统一技术方案，最后汇总交付结果。
+- **你只需**：说出需求（如「用编程团队做一个 XXX 功能」或「让编程团队按流程推进这个需求」）。
+- **code-team 会**：先调用 `code-project-manager` 做需求拆解与角色分工，再按复杂度决定是否引入 `code-tech-director`，然后把工作分给前端（`code-web-expert` / `code-uniapp-expert`）、后端（`code-java-backend`）、测试（`code-qa-engineer`），必要时再调用 `git-manager` 做协作收口，最后统一汇总团队交付结果。
+- **code-project-manager 的定位**：负责项目内容本身，包括需求分析、任务拆解、依赖关系、优先级和验收标准；它不再承担整个流程编排器职责。
 
-流程：需求拆解 → 项目经理分配任务 → 技术方案补充（按需）→ 前端/后端/测试执行 → 汇总交付。
+流程：流程入口 `code-team` → 项目经理拆解任务 → 技术方案补充（按需）→ 前端/后端执行 → 测试验证 → Git 收口（按需）→ 汇总交付。
+
+**推荐启动方式：**
+- 默认直接启动 `@code-team`
+- 如果你只是想先拆需求，不急着开发，可以先单独使用 `@code-project-manager`
+- 如果只是单点修复或单点实现，也可以直接调用对应专家角色，但不属于团队自动协作模式
+
+**自动协作顺序建议：**
+1. `@code-team`
+2. `@code-project-manager`
+3. `@code-tech-director`（复杂需求按需）
+4. `@code-web-expert` / `@code-uniapp-expert` 与 `@code-java-backend`
+5. `@code-qa-engineer`
+6. `@git-manager`（需要提交、分支、PR、冲突处理时）
+
+**可直接复制的用法：**
+
+```text
+@code-team
+帮我完成一个 XXX 需求，请按编程团队流程自动协作：
+1. 先让项目经理做需求分析、任务拆解和角色分工
+2. 如果需求复杂，先补技术方案和接口边界
+3. 再安排前后端执行
+4. 然后做测试验证
+5. 如有需要再做 Git 协作收口
+6. 最后统一汇总结果给我
+```
+
+**适合场景：**
+- 新功能开发
+- 跨前后端协作
+- 中大型需求拆解与推进
+- 需要从需求到测试完整闭环的场景
 
 ### 2.2 矩阵运营内容团队（尽量无人工审核）
 
-需要围绕 **第三方媒体平台** 做文章选题、研究、写作、自动质检、平台改写和数据复盘时，使用 `@media-matrix-team`：
+需要围绕 **第三方媒体平台** 做文章选题、研究、写作、自动质检、平台改写和数据复盘时，使用 `@media-team`：
 
 - **你只需**：给出行业方向、目标平台、目标读者和本轮目标（如引流、涨粉、转化、曝光）。
-- **media-matrix-team 会**：先由内容总编拆目标并分配任务，再让热点侦察员、选题策划师、资料研究员、文章写手、内容质检官、平台优化师、增长分析师按流程协作，最后汇总为可发布方案。
+- **media-team 会**：先由内容总编拆目标并分配任务，再让热点侦察员、选题策划师、资料研究员、文章写手、内容质检官、平台优化师、增长分析师按流程协作，最后汇总为可发布方案。
 - **自动质检机制**：默认通过 `media-quality-guard` 做发布前门禁，尽量替代人工审核；如果识别为高风险内容，则会直接建议终止发布或降风险改写。
 
 流程：目标拆解 → 热点与选题 → 资料研究 → 初稿写作 → 自动质检 → 平台适配 → 数据复盘。
+
+**推荐启动方式：**
+- 默认直接启动 `@media-team`
+- 不建议一开始手动逐个启动写手、质检、平台优化等角色，除非你只需要其中某一个单点能力
+
+**自动协作顺序建议：**
+1. `@media-team`
+2. `@media-chief-editor`
+3. `@media-trend-scout`
+4. `@media-topic-strategist`
+5. `@media-research-analyst`
+6. `@media-article-writer`
+7. `@media-quality-guard`
+8. `@media-platform-optimizer`
+9. `@media-growth-analyst`
+
+**可直接复制的用法：**
+
+```text
+@media-team
+请围绕 XXX 行业做一轮第三方媒体平台文章协作，按团队流程自动推进：
+1. 先拆解目标和内容方向
+2. 再做热点、选题和资料研究
+3. 产出文章初稿
+4. 做自动质检和风险筛查
+5. 输出平台适配版本
+6. 最后给出复盘和下一轮优化建议
+
+目标平台：公众号 / 头条 / 百家号
+目标读者：XXX
+本轮目标：引流 / 涨粉 / 转化 / 曝光
+```
+
+**适合场景：**
+- 文章矩阵运营
+- 第三方平台分发
+- 低人工审核内容生产
+- 需要“选题到复盘”完整闭环的场景
 
 ### 2.3 媒体视频团队（低人工干预）
 
@@ -182,9 +255,54 @@ ai-agent-claude/
 
 流程：目标拆解 → 热点/选题/研究 → 视频脚本 → 分镜设计 → 生产协调 → 剪辑包装 → 初检 → 平台适配 → 发布素材包/评论区方案 → 终检 → 视频复盘。
 
+**推荐启动方式：**
+- 默认直接启动 `@video-team`
+- 如果只是单独做脚本、分镜或平台优化，可以单独调用对应视频角色；如果要整套自动运作，仍然应从 `@video-team` 开始
+
+**自动协作顺序建议：**
+1. `@video-team`
+2. `@media-chief-editor`
+3. `@media-trend-scout`
+4. `@media-topic-strategist`
+5. `@media-research-analyst`
+6. `@video-script-writer`
+7. `@video-storyboard-designer`
+8. `@video-production-coordinator`
+9. `@video-packaging-director`
+10. `@video-quality-guard`
+11. `@video-platform-optimizer`
+12. `@video-publisher`
+13. `@video-community-operator`
+14. `@video-growth-analyst`
+
+**可直接复制的用法：**
+
+```text
+@video-team
+请围绕 XXX 方向做一轮视频平台自动协作，按团队流程推进：
+1. 先拆解本轮视频目标
+2. 再做热点、选题和资料研究
+3. 输出视频脚本和分镜
+4. 判断最合适的生产方式
+5. 给出剪辑包装方案
+6. 做视频初检和平台适配
+7. 输出发布素材包和评论区策略
+8. 最后做复盘优化建议
+
+目标平台：抖音 / 视频号 / 快手 / B站
+目标受众：XXX
+本轮目标：播放 / 完播 / 互动 / 涨粉 / 转化
+```
+
+**适合场景：**
+- 视频内容矩阵运营
+- 短视频或中视频团队协作
+- 从选题到发布执行的完整视频闭环
+- 希望尽量降低人工干预的视频运作场景
+
 ### 3. Cursor 子智能体
 
-在 **Cursor** 中如需同步项目级智能体，可将 `agents/` 下的对应定义同步到 `.cursor/agents/`。当前编程团队入口已收敛到 `code-project-manager`，不再单独维护 `agent-team`。
+在 **Cursor** 中如需同步项目级智能体，可将 `agents/` 下的对应定义同步到 `.cursor/agents/`。当前编程团队建议入口为 `code-team`，由它负责流程编排，再调用 `code-project-manager` 负责项目内容。
 
 ### 4. 添加新的智能体
 
