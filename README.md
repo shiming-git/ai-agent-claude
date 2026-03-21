@@ -14,6 +14,8 @@ ai-agent-claude/
 │   ├── settings.json      # 项目设置（共享到 Git）
 │   ├── agents/            # 项目级智能体
 │   └── skills/            # 项目级技能
+├── .cursor/               # Cursor 项目配置（可选）
+│   └── agents/            # Cursor 自定义子智能体（如 agent-team）
 ├── agents/                # AI 智能体配置文件（自定义组织）
 ├── skills/                # 技能模块定义（自定义组织）
 └── README.md              # 项目说明文档
@@ -36,13 +38,15 @@ ai-agent-claude/
 
 | 智能体 | 描述 |
 |--------|------|
-| [prompt-architect](agents/profiles/prompt-architect.md) | 领域驱动提示词架构师 - 基于行业知识和规范标准的专业智能体设计师 |
+| [agent-team](agents/agent-team.md) | **编程团队** - 项目经理 + 前端 + 后端 + 测试，由项目经理分配任务，各角色按分配执行后汇总交付（团队总览：[TEAM.md](agents/TEAM.md)） |
+| [prompt-architect](agents/prompt-architect.md) | 领域驱动提示词架构师 - 基于行业知识和规范标准的专业智能体设计师 |
 | [code-web-expert](agents/code-web-expert.md) | 全栈Web工程师 - 精通Vue/React双技术栈，擅长UI交互设计与Canvas图形渲染 |
 | [code-java-backend](agents/code-java-backend.md) | Java后端架构师 - 专注于企业级Java应用架构设计、微服务和单体架构开发 |
 | [code-tech-director](agents/code-tech-director.md) | 技术总监 - 专注于技术战略规划、系统架构设计、技术选型和技术标准制定 |
 | [code-project-manager](agents/code-project-manager.md) | 项目经理 - 专注于需求分析、需求拆解、任务分配和项目进度管理 |
 | [code-uniapp-expert](agents/code-uniapp-expert.md) | UniApp跨端开发专家 - 专注于UniApp框架跨平台应用开发，支持小程序、App、H5、鸿蒙等多端编译 |
 | [git-manager](agents/git-manager.md) | Git管理专家 - 专注于Git版本控制管理、工作流设计、提交规范、冲突解决和团队协作 |
+| [code-qa-engineer](agents/code-qa-engineer.md) | 测试工程师 - 专注于测试设计、用例编写、缺陷管理和质量把关 |
 
 ## 已配置的技能模块
 
@@ -88,6 +92,7 @@ ai-agent-claude/
 
 ```bash
 # 在 Claude Code 中调用智能体
+@agent-team              # 编程团队（项目经理分配任务给前端/后端/测试）
 @prompt-architect        # 提示词架构师
 @code-web-expert         # Web 开发专家
 @code-java-backend       # Java 后端架构师
@@ -112,7 +117,22 @@ ai-agent-claude/
 /file-operator           # 文件系统操作
 ```
 
-### 3. 添加新的智能体
+### 2.1 编程多 Agent 团队（项目经理分配任务）
+
+多 Agent 团队总览见 **[agents/TEAM.md](agents/TEAM.md)**（团队组成、流程、入口说明）。
+
+需要**项目经理 + 前端 + 后端 + 测试**协作，且由**项目经理分配任务**时，使用 `@agent-team`：
+
+- **你只需**：说出需求（如「用编程团队做一个 XXX 功能」或「组个编程团队，项目经理给前端后端测试分配任务」）。
+- **agent-team 会**：先让项目经理拆需求并输出**任务分配表**（每个任务标明给前端/后端/测试），再按分配把任务分别派给前端（code-web-expert）、后端（code-java-backend）、测试（code-qa-engineer），可并行的并行执行，最后汇总各角色交付物。
+
+流程：需求拆解 → 项目经理分配任务 → 前端/后端/测试按分配执行 → 汇总交付。
+
+### 3. Cursor 子智能体（agent-team）
+
+在 **Cursor** 中使用编程团队时，子智能体定义位于 `.cursor/agents/`。本项目已配置 `agent-team`（[.cursor/agents/agent-team.md](.cursor/agents/agent-team.md)），主 Agent 可将任务委托给该子智能体，由项目经理拆需求并分配前端/后端/测试执行后汇总。与 `agents/` 下的同名文件保持内容同步即可。
+
+### 4. 添加新的智能体
 
 1. 在 `agents/` 目录创建新的 `.md` 文件
 2. 添加 YAML frontmatter 配置
@@ -133,7 +153,7 @@ color: blue
 你是 [角色定位]，专注于 [专业领域] 的 [核心任务]。
 ```
 
-### 4. 添加新的技能
+### 5. 添加新的技能
 
 1. 在 `skills/` 目录创建新的 `.md` 文件
 2. 添加 YAML frontmatter 配置
