@@ -70,6 +70,7 @@ ai-agent-claude/
 | [code-uniapp-expert](agents/code-uniapp-expert.md)                     | UniApp跨端工程师 - 在 `code-team` 编排和项目经理任务拆解基础上负责多端实现与兼容交付                       |
 | [git-manager](agents/git-manager.md)                                   | Git管理专家 - 作为 `code-team` 与项目经理的协作保障角色负责分支策略、提交规范、冲突处理和交付收口                  |
 | [code-qa-engineer](agents/code-qa-engineer.md)                         | 测试工程师 - 在 `code-team` 编排和项目经理任务背景基础上负责测试验证、工程质量检查、放行判断和质量反馈                        |
+| [mcu-engineer](agents/mcu-engineer.md)                                 | 硬件单片机开发工程师 - 负责 MCU/嵌入式固件开发、外设驱动、软硬联调和量产级稳定性验证                                     |
 
 ## 已配置的技能模块
 
@@ -146,6 +147,7 @@ ai-agent-claude/
 @code-uniapp-expert      # UniApp 跨端工程师
 @code-qa-engineer        # 测试工程师
 @git-manager             # Git 管理专家
+@mcu-engineer            # 硬件单片机开发工程师
 ```
 
 ### 2. 使用技能
@@ -402,4 +404,4 @@ color: green
 
 ---
 
-**最后更新**：2026-08-03
+**最后更新**：2026-08-13
