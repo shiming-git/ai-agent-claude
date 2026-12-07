@@ -39,6 +39,7 @@ color: blue
 | **技术总监** | code-tech-director | 负责架构方案、技术边界、接口约定和实施顺序 |
 | **前端（Web）** | code-web-expert | 负责 Web 页面、交互、组件、联调与前端质量交付 |
 | **前端（多端）** | code-uniapp-expert | 负责 UniApp、小程序、App、H5、鸿蒙等多端实现 |
+| **前端（Flutter）** | code-flutter-engineer | 负责 Flutter / Dart 跨端应用的架构分层、状态管理、多端适配与性能优化 |
 | **后端（Java）** | code-java-backend | 负责 Java 体系接口、业务规则、数据库、一致性和联调支撑 |
 | **后端（Python）** | code-python-engineer | 负责 Python 服务、自动化脚本、数据处理、AI 应用外围工程和集成任务 |
 | **测试** | code-qa-engineer | 负责测试设计、回归验证、放行判断和质量结论 |
@@ -58,7 +59,8 @@ color: blue
 
 - 目标是 **Web 站点 / 中后台 / PC 页面**：调用 `code-web-expert`
 - 目标是 **App / 小程序 / 多端应用**：调用 `code-uniapp-expert`
-- 平台不明确时，先让 `code-project-manager` 补齐平台范围，再决定调用谁
+- 目标是 **Flutter / Dart 跨端应用（iOS / Android 为主）**：调用 `code-flutter-engineer`
+- 平台或技术栈不明确时，先让 `code-project-manager` 补齐平台范围，再决定调用谁
 
 ### 后端路线选择
 
@@ -128,6 +130,7 @@ color: blue
 根据项目经理的任务分配表：
 - Web 前端任务 → `code-web-expert`
 - 多端前端任务 → `code-uniapp-expert`
+- Flutter 跨端任务 → `code-flutter-engineer`
 - Java 后端任务 → `code-java-backend`
 - Python 后端 / 自动化 / AI 工程任务 → `code-python-engineer`
 

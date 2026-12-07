@@ -68,6 +68,7 @@ ai-agent-claude/
 | [code-tech-director](agents/code-tech-director.md)                     | 技术总监 - 作为 `code-team` 与项目经理的技术支撑角色，负责架构方案、接口约定和技术边界统一                       |
 | [code-project-manager](agents/code-project-manager.md)                 | 项目经理 - 作为项目负责人负责需求分析、任务拆解、角色分配、依赖梳理和验收标准                                    |
 | [code-uniapp-expert](agents/code-uniapp-expert.md)                     | UniApp跨端工程师 - 在 `code-team` 编排和项目经理任务拆解基础上负责多端实现与兼容交付                       |
+| [code-flutter-engineer](agents/code-flutter-engineer.md)               | Flutter高级工程师 - 在 `code-team` 编排和项目经理任务拆解基础上负责 Flutter 架构分层、状态管理、多端适配与性能优化 |
 | [git-manager](agents/git-manager.md)                                   | Git管理专家 - 作为 `code-team` 与项目经理的协作保障角色负责分支策略、提交规范、冲突处理和交付收口                  |
 | [code-qa-engineer](agents/code-qa-engineer.md)                         | 测试工程师 - 在 `code-team` 编排和项目经理任务背景基础上负责测试验证、工程质量检查、放行判断和质量反馈                        |
 | [mcu-engineer](agents/mcu-engineer.md)                                 | 硬件单片机开发工程师 - 负责 MCU/嵌入式固件开发、外设驱动、软硬联调和量产级稳定性验证                                     |
@@ -145,6 +146,7 @@ ai-agent-claude/
 @code-tech-director      # 技术总监
 @code-project-manager    # 项目负责人
 @code-uniapp-expert      # UniApp 跨端工程师
+@code-flutter-engineer   # Flutter 高级工程师
 @code-qa-engineer        # 测试工程师
 @git-manager             # Git 管理专家
 @mcu-engineer            # 硬件单片机开发工程师
@@ -170,7 +172,7 @@ ai-agent-claude/
 需要**客户对接 + 项目经理 + 前端 + 后端 + 测试 + 技术方案**协作时，直接使用 `@code-team`：
 
 - **你只需**：说出需求（如「用编程团队做一个 XXX 功能」或「让编程团队按流程推进这个需求」）。
-- **code-team 会**：如果输入更像客户原话或客户反馈，会先调用 `code-solution-consultant` 做需求澄清和边界整理；然后再调用 `code-project-manager` 做需求拆解与角色分工，再按复杂度决定是否引入 `code-tech-director`，然后把工作分给前端（`code-web-expert` / `code-uniapp-expert`）、后端（`code-java-backend` / `code-python-engineer`）、测试（`code-qa-engineer`），必要时再调用 `git-manager` 做协作收口，最后统一汇总团队交付结果。
+- **code-team 会**：如果输入更像客户原话或客户反馈，会先调用 `code-solution-consultant` 做需求澄清和边界整理；然后再调用 `code-project-manager` 做需求拆解与角色分工，再按复杂度决定是否引入 `code-tech-director`，然后把工作分给前端（`code-web-expert` / `code-uniapp-expert` / `code-flutter-engineer`）、后端（`code-java-backend` / `code-python-engineer`）、测试（`code-qa-engineer`），必要时再调用 `git-manager` 做协作收口，最后统一汇总团队交付结果。
 - **code-project-manager 的定位**：负责项目内容本身，包括需求分析、任务拆解、依赖关系、优先级和验收标准；它不再承担整个流程编排器职责。
 - **code-solution-consultant 的定位**：负责客户侧沟通，包括需求访谈、售前澄清、边界确认、预期管理和售后反馈回流；它先把客户语言整理成团队能接手的输入。
 
@@ -180,7 +182,7 @@ ai-agent-claude/
 
 - **结构规划先行**：新项目或结构混乱时，先由 `code-tech-director` 输出完整结构规划（功能清单 → 模块划分 → 目录结构 → 功能到目录映射 + 命名总则），再派开发任务；新功能落不进现有结构时必须先修订规划再开发
 - **任务带代码归属**：`code-project-manager` 拆任务时必须标注每个任务产出代码放在哪个模块 / 目录，验收标准包含工程质量项
-- **命名与注释规范**：四个开发角色统一执行命名规范（禁 `temp` / `data1` / 拼音命名）和注释规范（方法必须注释用途/参数/返回值，简单逻辑不逐行注释）
+- **命名与注释规范**：五个开发角色统一执行命名规范（禁 `temp` / `data1` / 拼音命名）和注释规范（方法必须注释用途/参数/返回值，简单逻辑不逐行注释）
 - **代码优化自查**：开发角色交付前自查重复代码、死代码、过深嵌套和魔法数字
 - **性能底线**：技术总监定量化指标（响应时间、数据量、并发、包体积），开发角色对指标负责，测试对照指标验收
 - **测试双维度**：`code-qa-engineer` 除功能测试外，增加工程质量检查（代码归属、命名、注释、重复代码、明显性能隐患）
@@ -198,7 +200,7 @@ ai-agent-claude/
 2. `@code-solution-consultant`（客户需求 / 客户反馈场景按需）
 3. `@code-project-manager`
 4. `@code-tech-director`（复杂需求按需）
-5. `@code-web-expert` / `@code-uniapp-expert` 与 `@code-java-backend` / `@code-python-engineer`
+5. `@code-web-expert` / `@code-uniapp-expert` / `@code-flutter-engineer` 与 `@code-java-backend` / `@code-python-engineer`
 6. `@code-qa-engineer`
 7. `@git-manager`（需要提交、分支、PR、冲突处理时）
 
@@ -404,4 +406,4 @@ color: green
 
 ---
 
-**最后更新**：2026-08-13
+**最后更新**：2026-12-07

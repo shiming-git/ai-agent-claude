@@ -251,6 +251,7 @@ color: green
 默认分配建议：
 - Web 页面、交互、组件任务 → `@code-web-expert`
 - UniApp / 小程序 / App 多端任务 → `@code-uniapp-expert`
+- Flutter / Dart 跨端应用任务 → `@code-flutter-engineer`
 - Java 后端接口、业务规则、数据库任务 → `@code-java-backend`
 - Python API、自动化脚本、数据处理、异步任务、AI 应用外围工程 → `@code-python-engineer`
 - 技术方案、接口协议、架构取舍任务 → `@code-tech-director`
